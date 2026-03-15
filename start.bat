@@ -15,6 +15,25 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+echo Installing dependencies for WhatsApp Server...
+pushd %~dp0
+if not exist node_modules (
+    call npm install
+) else (
+    echo   node_modules found, skipping install.
+)
+popd
+
+echo Installing dependencies for Connector...
+pushd %~dp0connector
+if not exist node_modules (
+    call npm install
+) else (
+    echo   node_modules found, skipping install.
+)
+popd
+
+echo.
 echo Starting WhatsApp Server (port 3000)...
 start "WhatsApp Server" cmd /k "cd /d %~dp0 && node server.js"
 
