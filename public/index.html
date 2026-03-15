@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic WhatsApp UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <h1>WhatsApp Classic</h1>
+        <div class="topbar-right">
+          <span id="queue-badge" class="queue-badge hidden" title="Messages in queue">Q: 0</span>
+          <span id="state-pill" class="state-pill">Starting...</span>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="sidebar">
+          <div class="panel-title">Chats</div>
+          <input id="chat-search" class="chat-search" type="text" placeholder="Search chats..." autocomplete="off" />
+          <ul id="chat-list" class="chat-list"></ul>
+        </aside>
+
+        <section class="chat-area">
+          <div id="empty-state" class="empty-state">
+            <p>Select a chat to view messages.</p>
+          </div>
+
+          <div id="messages-panel" class="messages-panel hidden">
+            <div id="chat-header" class="chat-header">
+              <span id="chat-header-name" class="chat-header-name"></span>
+            </div>
+            <div id="messages" class="messages"></div>
+            <form id="composer" class="composer">
+              <input
+                id="message-input"
+                type="text"
+                placeholder="Type a message..."
+                autocomplete="off"
+              />
+              <button type="submit">Send</button>
+            </form>
+          </div>
+        </section>
+
+        <aside class="status-panel">
+          <div class="panel-title">Connection</div>
+          <div id="status-text" class="status-text">Waiting for QR...</div>
+          <img id="qr-image" class="qr-image" alt="WhatsApp QR" />
+
+          <div class="panel-title" style="margin-top: 16px">Controls</div>
+          <div class="control-buttons">
+            <button id="btn-clear-queue" class="ctrl-btn" title="Clear message queue">Clear Queue</button>
+            <button id="btn-reboot" class="ctrl-btn ctrl-warn" title="Reboot WhatsApp client">Reboot</button>
+            <button id="btn-logout" class="ctrl-btn ctrl-danger" title="Logout from WhatsApp">Logout</button>
+          </div>
+
+          <div class="panel-title" style="margin-top: 16px">API Info</div>
+          <div class="api-info">
+            <p>Base URL: <code>http://localhost:3000/api</code></p>
+            <p>Header: <code>x-api-key: YOUR_KEY</code></p>
+            <details>
+              <summary>Endpoints</summary>
+              <ul class="api-list">
+                <li>GET /api/status</li>
+                <li>POST /api/send/text</li>
+                <li>POST /api/send/file</li>
+                <li>POST /api/send/media-url</li>
+                <li>POST /api/send/media-base64</li>
+                <li>POST /api/send/vcard</li>
+                <li>POST /api/send/location</li>
+                <li>POST /api/send/buttons</li>
+                <li>POST /api/send/list</li>
+                <li>POST /api/send/bulk</li>
+                <li>GET /api/chats</li>
+                <li>GET /api/messages/:chatId</li>
+                <li>GET /api/check/:phone</li>
+                <li>GET /api/contact/:chatId</li>
+                <li>GET /api/profile-pic/:chatId</li>
+                <li>POST /api/queue/clear</li>
+                <li>GET /api/queue</li>
+                <li>POST /api/reboot</li>
+                <li>POST /api/logout</li>
+              </ul>
+            </details>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

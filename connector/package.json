@@ -1,0 +1,22 @@
+{
+  "name": "muxro-whatsapp-connector",
+  "version": "1.0.0",
+  "description": "Local proxy that bridges Google Sheets with WhatsApp Web.js REST API on localhost",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --verbose"
+  },
+  "keywords": [
+    "whatsapp",
+    "google-sheets",
+    "proxy",
+    "connector",
+    "muxro"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
